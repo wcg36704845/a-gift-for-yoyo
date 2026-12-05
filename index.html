@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f6">
+<title>宝蛋 &amp; 优优 · 我们的2026 💝</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg,#fff0f6,#fce1ed,#f8d8eb);
+    overflow-x: hidden;
+}
+.container {
+    width: 90%;
+    max-width: 460px;
+    padding: 35px 24px;
+    text-align: center;
+    background: rgba(255,255,255,.78);
+    border: 1px solid white;
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(220,120,160,.15);
+    position: relative;
+    z-index: 2;
+    animation: appear .5s ease;
+}
+@keyframes appear {
+    from {opacity:0; transform:translateY(15px);}
+    to {opacity:1; transform:translateY(0);}
+}
+h1 {
+    color: #e85d91;
+    font-size: 26px;
+    line-height: 1.5;
+}
+h2 {
+    color: #c65b89;
+    font-size: 25px;
+}
+p {
+    line-height: 1.8;
+}
+.subtitle {
+    color: #ad8298;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+.label {
+    color: #ad6485;
+    text-align: left;
+    margin-bottom: 12px;
+}
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #f2c4d8;
+    border-radius: 14px;
+    background: #fffafd;
+    text-align: center;
+    font-size: 19px;
+    outline: none;
+    letter-spacing: 5px;
+}
+input:focus {
+    border-color: #e88ab0;
+    box-shadow: 0 0 10px #f7d1e2;
+}
+.hint {
+    margin-top: 17px;
+    padding: 13px;
+    background: #fce2ed;
+    color: #b65f86;
+    border-radius: 12px;
+    font-size: 14px;
+}
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .2s, opacity .2s;
+}
+button:active {
+    transform: scale(.97);
+}
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 23px;
+    border-radius: 14px;
+    background: linear-gradient(90deg,#ed91b6,#e875a4);
+    color: white;
+    font-size: 17px;
+}
+.question-title {
+    color: #c65b89;
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 10px 0 25px;
+    text-align: left;
+}
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid #f2d0df;
+    border-radius: 14px;
+    background: rgba(255,255,255,.8);
+    color: #86536c;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+    .option:hover {
+        background: #fce2ed;
+        border-color: #e88ab0;
+    }
+}
+/* 点一下的选中效果，0.7 秒后自动消失 */
+.option.picked {
+    animation: pickedFade .7s ease forwards;
+}
+@keyframes pickedFade {
+    0% {
+        background: #fbd3e5;
+        border-color: #e88ab0;
+    }
+    55% {
+        background: #fce2ed;
+        border-color: #e88ab0;
+    }
+    100% {
+        background: rgba(255,255,255,.8);
+        border-color: #f2d0df;
+    }
+}
+.option:disabled {
+    opacity: .55;
+    cursor: default;
+}
+#message, #passwordMessage {
+    min-height: 35px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+.error {
+    color: #222;
+}
+.success {
+    color: #16a34a;
+}
+.footer {
+    color: #c58ba4;
+    font-size: 12px;
+    margin-top: 30px;
+}
+.progress {
+    color: #c58ba4;
+    font-size: 13px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.screen {
+    display: none;
+}
+.screen.active {
+    display: block;
+}
+.star {
+    position: fixed;
+    color: white;
+    pointer-events: none;
+    animation: twinkle 3s infinite alternate;
+    z-index: 1;
+}
+@keyframes twinkle {
+    from {opacity:.2;}
+    to {opacity:1;}
+}
+.celebration {
+    font-size: 35px;
+    animation: bounce 1s infinite alternate;
+}
+@keyframes bounce {
+    from {transform:translateY(0);}
+    to {transform:translateY(-12px);}
+}
+.video-box {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fce2ed;
+}
+video {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    background: #000;
+}
+.small-note {
+    color: #bd8aa1;
+    font-size: 12px;
+    margin-top: 15px;
+}
+.lock-note {
+    font-size: 13px;
+    font-weight: normal;
+    opacity: .75;
+}
+.gift-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+.gift-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: #e8e3e8;
+    color: #a398a1;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+.gift-btn.ready {
+    background: linear-gradient(90deg,#63c98d,#3cb173);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(60,177,115,.28);
+}
+.gift-btn.ready:active {
+    transform: scale(.97);
+}
+#giftTip {
+    min-height: 24px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #c2607f;
+    line-height: 1.8;
+}
+/* 弹出提示 */
+.modal-mask {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(70,35,52,.32);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 99;
+}
+.modal-mask.show {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+.modal-card {
+    width: 100%;
+    max-width: 300px;
+    padding: 32px 24px 22px;
+    text-align: center;
+    background: #fffafd;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(200,110,150,.3);
+    animation: popIn .32s cubic-bezier(.2,1.3,.5,1);
+}
+.modal-card p {
+    margin: 0 0 22px;
+    color: #b65f86;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.9;
+}
+.modal-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg,#ed91b6,#e875a4);
+    color: #ffffff;
+    font-size: 16px;
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+@keyframes popIn {
+    from {opacity:0; transform: scale(.88) translateY(8px);}
+    to {opacity:1; transform: none;}
+}
+</style>
+</head>
+<body>
+<!-- 第一页：密码解锁 -->
+<div class="container screen active" id="passwordPage">
+    <h1>这是送给优优的跨年礼物💝</h1>
+    <h2>✨ 我们的2026 ✨</h2>
+    <div class="subtitle">
+        一段只属于我们的时光
+    </div>
+    <div class="label">🔐 请输入密码</div>
+    <input
+        type="password"
+        id="password"
+        placeholder="请输入六位数字密码"
+        maxlength="6"
+        inputmode="numeric"
+    >
+    <div class="hint">
+        💡 密码提示：优优生日 ➕ 宝蛋生日
+    </div>
+    <button class="main-btn" onclick="checkPassword()">
+        解锁礼物 💗
+    </button>
+    <div id="passwordMessage"></div>
+    <div class="footer">Made with love · 2026</div>
+</div>
+
+<!-- 第二页：答题邀请 -->
+<div class="container screen" id="introPage">
+    <div class="celebration">💝✨💗</div>
+    <h1>欢迎来到我们的2026</h1>
+    <h2>准备好了吗？😘</h2>
+    <p style="color:#ad8298;font-size:16px;margin:25px 0;">
+        接下来，你要回答五个问题，<br>
+        全部答对，即可解锁神秘大奖😘
+    </p>
+    <button class="main-btn" onclick="showQuestion(0)">
+        开始挑战 💕
+    </button>
+    <div class="footer">宝蛋 &amp; 优优 · 专属挑战</div>
+</div>
+
+<!-- 第三页：答题页 -->
+<div class="container screen" id="quizPage">
+    <div class="progress" id="progress"></div>
+    <div class="celebration">💕</div>
+    <div class="question-title" id="question"></div>
+    <div id="options"></div>
+    <div id="message"></div>
+    <div class="footer">宝蛋 &amp; 优优 · 我们的2026</div>
+</div>
+
+<!-- 第四页：最终祝贺 -->
+<div class="container screen" id="finalPage">
+    <div class="celebration">🎉💗🎉</div>
+    <h1>恭喜优优！</h1>
+    <h2>五题全部答对啦！😘</h2>
+    <p style="color:#ad8298;font-size:17px;">
+        你真的太棒啦！<br>
+        接下来请你看看我剪的视频，<br>
+        回顾一下我们一起在2026度过的快乐时光😊
+    </p>
+    <div style="font-size:35px;margin:20px;">
+        💕 🥰 💝
+    </div>
+    <div class="hint">
+        正在为你打开专属回忆……
+    </div>
+    <div class="footer">To 优优 · From 宝蛋</div>
+</div>
+
+<!-- 第五页：回忆视频 -->
+<div class="container screen" id="videoPage">
+    <div class="celebration">🎬💗</div>
+    <h1>我们的2026</h1>
+    <h2>专属回忆时光 ✨</h2>
+    <p style="color:#ad8298;">
+        愿我们以后还有更多个这样的2026。<br>
+        谢谢你出现在我的青春里。🥰
+    </p>
+    <div class="video-box">
+        <video id="memoryVideo" controls playsinline preload="none">
+            <source src="https://pub-cd5fe22ee7404610860157fe49c9397a.r2.dev/I%20LOVE%20U%20FOREVER%20.mp4" type="video/mp4">
+            你的浏览器暂不支持视频播放。
+        </video>
+    </div>
+    <p class="small-note">
+        💝 宝蛋为优优精心制作 · 2026
+    </p>
+
+    <div class="gift-area">
+        <button class="gift-btn" onclick="claimGift(0)">跨年礼物1🎁</button>
+        <button class="gift-btn" onclick="claimGift(1)">跨年礼物2🎁</button>
+        <button class="gift-btn" onclick="claimGift(2)">跨年礼物3🎁</button>
+    </div>
+    <div id="giftTip"></div>
+
+    <div class="footer">The End? No, our story continues. ❤️</div>
+</div>
+
+<!-- 弹出提示 -->
+<div class="modal-mask" id="giftModal">
+    <div class="modal-card">
+        <p id="giftModalText">请先看完宝蛋做的视频嘛，他做了好久的🥹</p>
+        <button class="modal-btn" onclick="closeGiftModal()">好啦，那我先看完😁</button>
+    </div>
+</div>
+
+<script>
+// 页面切换
+function switchPage(id) {
+    document.querySelectorAll(".screen").forEach(page => {
+        page.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// 密码验证
+const correctPassword = "315619";
+let passwordLocked = false;
+function checkPassword() {
+    if (passwordLocked) return;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("passwordMessage");
+    if (password === correctPassword) {
+        passwordLocked = true;
+        message.innerHTML = "✅ 密码正确！";
+        message.className = "success";
+        setTimeout(() => {
+            switchPage("introPage");
+        }, 600);
+    } else {
+        message.innerHTML = "不对，再想想 ❌";
+        message.className = "error";
+    }
+}
+document.getElementById("password").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+
+/* ========== 答错锁 10 秒（存在本地，刷新也不清零） ========== */
+const LOCK_MS = 10000;
+const LOCK_KEY = "yy_lock_until";
+let lockTimer = null;
+
+function lockRemain() {
+    let until = 0;
+    try { until = Number(localStorage.getItem(LOCK_KEY) || 0); } catch (e) {}
+    return Math.max(0, until - Date.now());
+}
+function setLock() {
+    try { localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_MS)); } catch (e) {}
+}
+function startLockCountdown(baseText) {
+    const message = document.getElementById("message");
+    const setButtons = disabled => {
+        document.querySelectorAll(".option").forEach(btn => btn.disabled = disabled);
+    };
+    if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+    const tick = () => {
+        const remain = lockRemain();
+        if (remain <= 0) {
+            clearInterval(lockTimer);
+            lockTimer = null;
+            setButtons(false);
+            if (message.dataset.locked === "1") {
+                message.innerHTML = "";
+                message.className = "";
+                delete message.dataset.locked;
+            }
+            return;
+        }
+        setButtons(true);
+        message.className = "error";
+        message.innerHTML = (baseText || "再想想哦") +
+            '<br><span class="lock-note">（' + Math.ceil(remain / 1000) + ' 秒后才能重新选择）</span>';
+        message.dataset.locked = "1";
+    };
+    tick();
+    lockTimer = setInterval(tick, 300);
+}
+
+// 五道题配置
+const questions = [
+    {
+        title: "1. 宝蛋最喜欢优优的哪一点？",
+        options: [
+            "A. 优优的人格",
+            "B. 优优的颜值",
+            "C. 优优的才华",
+            "D. 以上都是"
+        ],
+        answer: 3,
+        wrong: "不对哦，再想想吧🤔",
+        right: "恭喜你答对啦！😘<br>请看第2题……"
+    },
+    {
+        title: "2. 宝蛋和优优玩过几种球类运动？",
+        options: [
+            "A. 2种",
+            "B. 3种",
+            "C. 4种",
+            "D. 5种"
+        ],
+        answer: 3,
+        wrong: "不对哦，你好好想想😁",
+        right: "优优真棒！👍<br>我们一起玩过乒乓球🏓，羽毛球🏸，篮球🏀，足球⚽️还有台球🎱<br>请看第三题……"
+    },
+    {
+        title: "3. 宝蛋是多会儿和优优第一次说他其实挺喜欢优优的？",
+        options: [
+            "A. 10.19",
+            "B. 10.27",
+            "C. 11.03",
+            "D. 11.08"
+        ],
+        answer: 0,
+        wrong: "不对哦，其实我也没注意这份，是翻之前聊天记录才知道的😜",
+        right: "对✅<br>是2026年10月19日凌晨十二点18分😘<br>请看第四题……"
+    },
+    {
+        title: "4. 如果明年宝蛋有以下几所大学可选，他会去哪个学校？",
+        options: [
+            "A. 清华大学",
+            "B. 扬帆大学",
+            "C. 山西师范大学",
+            "D. 墨尔本大学"
+        ],
+        answer: 2,
+        wrong: "这是送分题呀，这都能错😒",
+        right: "又答对啦！✅<br>为什么要去山西师范呢？<br>因为那里有石钰含呀🥰<br>最后一题……"
+    },
+    {
+        title: "5. 宝蛋是从多会儿喜欢上优优的？",
+        options: [
+            "A. 从见她的第一面起",
+            "B. 连他自己也不知道，不知不觉中对她有了超越友情的感情",
+            "C. 自从和她开始一起打乒乓球时",
+            "D. 高考完之后"
+        ],
+        answer: 1,
+        wrong: "不对不对，你再想想哦❌",
+        right: "✅✅✅！恭喜你，全部答对啦🎉<br>接下来请你看看我剪的视频，回顾一下我们一起在2026度过的快乐时光😊"
+    }
+];
+
+// 答题逻辑
+let currentQuestion = 0;
+let answering = false;
+function showQuestion(index) {
+    currentQuestion = index;
+    answering = false;
+    const q = questions[index];
+    switchPage("quizPage");
+    document.getElementById("progress").innerText =
+        "QUESTION " + (index + 1) + " / 5";
+    document.getElementById("question").innerText = q.title;
+    const message = document.getElementById("message");
+    message.innerHTML = "";
+    message.className = "";
+    delete message.dataset.locked;
+    const optionsBox = document.getElementById("options");
+    optionsBox.innerHTML = "";
+    q.options.forEach((option, i) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.innerText = option;
+        button.onclick = () => checkAnswer(i);
+        optionsBox.appendChild(button);
+    });
+    if (lockRemain() > 0) {
+        startLockCountdown(null);
+    }
+}
+function checkAnswer(selected) {
+    if (answering || lockRemain() > 0) return;
+    const q = questions[currentQuestion];
+    const message = document.getElementById("message");
+    const buttons = document.querySelectorAll(".option");
+
+    // 选中效果只闪一下，0.7 秒后自动消失，不会带到下一题
+    const clicked = buttons[selected];
+    if (clicked) {
+        clicked.classList.add("picked");
+        setTimeout(() => clicked.classList.remove("picked"), 720);
+    }
+    if (selected === q.answer) {
+        answering = true;
+        buttons.forEach(button => {
+            button.disabled = true;
+        });
+        message.innerHTML = q.right;
+        message.className = "success";
+        const delay = currentQuestion === 4 ? 3000 : 2000;
+        setTimeout(() => {
+            if (currentQuestion === 4) {
+                switchPage("finalPage");
+                setTimeout(() => {
+                    switchPage("videoPage");
+                    const video = document.getElementById("memoryVideo");
+                    video.load();
+                    video.play().catch(() => {});
+                }, 3000);
+            } else {
+                showQuestion(currentQuestion + 1);
+            }
+        }, delay);
+    } else {
+        setLock();
+        startLockCountdown(q.wrong);
+    }
+}
+
+/* ========== 看完视频才能领取的三个礼物 ========== */
+/*
+   把下面三行引号里的空字符串，换成你的礼品卡领取链接就行。
+   例如： "https://mp.weixin.qq.com/s/xxxxx"
+   三个按钮分别对应第一个、第二个、第三个礼物，顺序不要调换。
+*/
+const GIFT_LINKS = [
+    "",   // ← 第一个礼物链接
+    "",   // ← 第二个礼物链接
+    ""    // ← 第三个礼物链接
+];
+
+let videoFinished = false;
+
+const memoryVideo = document.getElementById("memoryVideo");
+const giftTip = document.getElementById("giftTip");
+
+function unlockGifts() {
+    videoFinished = true;
+    document.querySelectorAll(".gift-btn").forEach(btn => {
+        btn.classList.add("ready");
+    });
+    giftTip.innerText = "";
+}
+
+// 播到最后才算看完了（拖到结尾也会被判定为看完）
+memoryVideo.addEventListener("ended", unlockGifts);
+memoryVideo.addEventListener("timeupdate", () => {
+    const v = memoryVideo;
+    if (!videoFinished && v.duration && v.currentTime >= v.duration - 0.3) {
+        unlockGifts();
+    }
+});
+
+function claimGift(index) {
+    if (!videoFinished) {
+        openGiftModal("请先看完宝蛋做的视频嘛，他做了好久的🥹");
+        return;
+    }
+    const link = GIFT_LINKS[index];
+    if (!link) {
+        giftTip.innerText = "这个礼物的链接还没填好哦。";
+        return;
+    }
+    giftTip.innerText = "";
+    window.open(link, "_blank", "noopener");
+}
+
+// 弹出提示的开关
+function openGiftModal(text) {
+    document.getElementById("giftModalText").innerText = text;
+    document.getElementById("giftModal").classList.add("show");
+}
+function closeGiftModal() {
+    document.getElementById("giftModal").classList.remove("show");
+}
+document.getElementById("giftModal").addEventListener("click", function (e) {
+    if (e.target.id === "giftModal") closeGiftModal();
+});
+
+// 星空装饰
+for (let i = 0; i < 40; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (Math.random() * 10 + 5) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(star);
+}
+</script>
+</body>
+</html>
